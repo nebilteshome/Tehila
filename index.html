@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tehila Cafe & Grill | Kampala's Finest Table</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --charcoal: #0e0b09;
+            --deep: #1a1210;
+            --ember: #b84a1e;
+            --gold: #c8913a;
+            --gold-light: #e2b060;
+            --cream: #f2e8d5;
+            --text-muted: #a89880;
+            --sage: #4a6741;
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Jost', sans-serif;
+            --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--charcoal);
+            color: var(--cream);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: var(--font-heading);
+            font-weight: 500;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button, .btn {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: var(--font-body);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+        }
+
+        .btn-ember {
+            background-color: var(--ember);
+            color: white;
+        }
+
+        .btn-ember:hover {
+            background-color: #d15625;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold);
+            color: var(--charcoal);
+            transform: translateY(-1px);
+        }
+
+        .section-padding {
+            padding: 100px 5%;
+        }
+
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 60px 5%;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .shimmer {
+            animation: shimmer 3s infinite;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(14, 11, 9, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(200, 145, 58, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--cream);
+            opacity: 0.8;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+            opacity: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(184, 74, 30, 0.05) 0%, transparent 70%);
+            padding: 0 5%;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(200, 145, 58, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(200, 145, 58, 0.03) 1px, transparent 1px);
+            background-size: 100px 100px;
+            z-index: -1;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-size: 0.75rem;
+            margin-bottom: 20px;
+        }
+
+        .eyebrow::before, .eyebrow::after {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background-color: var(--gold);
+            opacity: 0.5;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 25px;
+            max-width: 900px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            background-color: var(--deep);
+            border-top: 1px solid rgba(200, 145, 58, 0.15);
+            border-bottom: 1px solid rgba(200, 145, 58, 0.15);
+            padding: 30px 5%;
+        }
+
+        .trust-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+
+        .trust-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .trust-val {
+            display: block;
+            font-family: var(--font-heading);
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .trust-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .trust-grid {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .trust-item {
+                min-width: 45%;
+            }
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background-color: var(--charcoal);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            font-size: 0.75rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            color: var(--cream);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid rgba(200, 145, 58, 0.1);
+        }
+
+        .tab-btn {
+            background: none;
+            padding: 15px 0;
+            color: var(--text-muted);
+            font-size: 1rem;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--gold);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background-color: rgba(200, 145, 58, 0.1);
+            max-width: 1200px;
+            margin: 0 auto 50px;
+        }
+
+        .menu-item {
+            background-color: var(--charcoal);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+
+        .menu-item h3 {
+            font-size: 1.4rem;
+            color: var(--cream);
+        }
+
+        .menu-item .price {
+            color: var(--gold);
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .menu-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .badges {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 2px 8px;
+            border-radius: 2px;
+        }
+
+        .badge-popular { background: rgba(200, 145, 58, 0.15); color: var(--gold); }
+        .badge-vegetarian { background: rgba(74, 103, 65, 0.15); color: var(--sage); }
+        .badge-gluten-free { background: rgba(242, 232, 213, 0.1); color: var(--text-muted); }
+        .badge-spicy { background: rgba(184, 74, 30, 0.15); color: var(--ember); }
+
+        @media (max-width: 1024px) {
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .menu-tabs { gap: 20px; }
+        }
+
+        /* Reservation Section */
+        .reservation-section {
+            background-color: var(--deep);
+        }
+
+        .reservation-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .res-form h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group select {
+            background: rgba(242, 232, 213, 0.05);
+            border: 1px solid rgba(200, 145, 58, 0.2);
+            padding: 12px;
+            color: var(--cream);
+            font-family: var(--font-body);
+            border-radius: 2px;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--gold);
+            outline: none;
+        }
+
+        .reassurance {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .res-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .res-quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 40px;
+            color: var(--gold-light);
+            line-height: 1.4;
+        }
+
+        .res-detail-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .res-detail-row span:first-child {
+            font-size: 1.2rem;
+        }
+
+        .res-detail-row h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+
+        .res-detail-row p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 900px) {
+            .reservation-container { grid-template-columns: 1fr; gap: 60px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: span 1; }
+        }
+
+        /* Our Story */
+        .story-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .story-frame {
+            aspect-ratio: 3/4;
+            border: 1px solid rgba(200, 145, 58, 0.3);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(242, 232, 213, 0.02);
+        }
+
+        .story-frame::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 1px solid rgba(200, 145, 58, 0.1);
+            z-index: -1;
+        }
+
+        .story-text h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .story-text p {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        .value-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .pillar {
+            text-align: center;
+            padding: 20px;
+            background: rgba(242, 232, 213, 0.03);
+            border: 1px solid rgba(200, 145, 58, 0.1);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+        }
+
+        @media (max-width: 900px) {
+            .story-container { grid-template-columns: 1fr; }
+            .story-frame { order: 2; }
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 250px;
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            background: var(--deep);
+            border: 1px solid rgba(200, 145, 58, 0.1);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            z-index: 2;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--cream);
+            background: rgba(14, 11, 9, 0.7);
+            padding: 6px 12px;
+            backdrop-filter: blur(4px);
+            border-left: 2px solid var(--gold);
+            pointer-events: none;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(200, 145, 58, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 3;
+        }
+
+        .gallery-overlay::after {
+            content: '+';
+            font-size: 3rem;
+            color: var(--charcoal);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .span-2-row { grid-row: span 2; }
+        .span-2-col { grid-column: span 2; }
+
+        @media (max-width: 900px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        /* Reviews */
+        .reviews-section {
+            background-color: var(--deep);
+        }
+
+        .rating-summary {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .rating-val {
+            font-size: 4rem;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background-color: rgba(200, 145, 58, 0.1);
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .review-card {
+            background-color: var(--deep);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .quote-icon {
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0.2;
+            line-height: 0.5;
+            margin-bottom: 20px;
+            font-family: serif;
+        }
+
+        .review-text {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .reviewer-info h4 {
+            font-size: 0.9rem;
+            color: var(--cream);
+        }
+
+        @media (max-width: 900px) {
+            .review-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Find Us */
+        .find-us-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .map-placeholder {
+            aspect-ratio: 16/9;
+            background: rgba(242, 232, 213, 0.03);
+            border: 1px solid rgba(200, 145, 58, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .map-placeholder:hover {
+            border-color: var(--gold);
+            background: rgba(242, 232, 213, 0.05);
+        }
+
+        .map-placeholder span:first-child {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-details h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            margin-bottom: 30px;
+        }
+
+        .contact-item h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .contact-item p, .contact-item a {
+            font-size: 1.1rem;
+            color: var(--cream);
+        }
+
+        .hours-table {
+            width: 100%;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .hours-table td {
+            padding: 4px 0;
+        }
+
+        .hours-table td:last-child {
+            text-align: right;
+            color: var(--cream);
+        }
+
+        @media (max-width: 900px) {
+            .find-us-container { grid-template-columns: 1fr; }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050403;
+            padding: 80px 5% 40px;
+            border-top: 1px solid rgba(200, 145, 58, 0.1);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .footer-col h4 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(200, 145, 58, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            color: var(--gold);
+        }
+
+        .social-icon:hover {
+            background: var(--gold);
+            color: var(--charcoal);
+        }
+
+        .copyright-bar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(242, 232, 213, 0.05);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 900px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .copyright-bar { flex-direction: column; gap: 10px; text-align: center; }
+        }
+
+        /* Floating WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Utility */
+        .text-center { text-align: center; }
+        .mt-40 { margin-top: 40px; }
+        .mb-20 { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            <span class="logo-main">Tehila</span>
+            <span class="logo-sub">CAFE & GRILL</span>
+        </a>
+        <div class="nav-links">
+            <a href="#menu">Menu</a>
+            <a href="#story">Our Story</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#find-us">Find Us</a>
+        </div>
+        <a href="#reserve" class="btn btn-ember">Reserve a Table</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="eyebrow fade-up" style="animation-delay: 0.1s;">Kampala's Finest Table</div>
+        <h1 class="fade-up" style="animation-delay: 0.25s;">Food That <span>Warms the Soul</span></h1>
+        <p class="fade-up" style="animation-delay: 0.4s;">Fresh ingredients, flame-kissed flavours, and a welcome that feels like home — on Yusuf Lule Rd, Kampala.</p>
+        <div class="hero-btns fade-up" style="animation-delay: 0.55s;">
+            <a href="#reserve" class="btn btn-ember">Reserve a Table</a>
+            <a href="#menu" class="btn btn-outline">View Menu</a>
+            <a href="tel:0414564000" class="btn btn-outline">Call to Order</a>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+        <div class="trust-grid">
+            <div class="trust-item">
+                <span class="trust-val shimmer">4.8★</span>
+                <span class="trust-label">Google Rating</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-val">500+</span>
+                <span class="trust-label">Happy Customers</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-val">Fresh</span>
+                <span class="trust-label">Made Daily</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-val">Halal</span>
+                <span class="trust-label">Certified Kitchen</span>
+            </div>
+            <div class="trust-item">
+                <span class="trust-val">Family</span>
+                <span class="trust-label">Owned & Run</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section section-padding">
+        <div class="section-header">
+            <span class="section-tag">What We Serve</span>
+            <h2>A Menu Built on Real Flavour</h2>
+        </div>
+
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="switchTab('breakfast', this)">Breakfast</button>
+            <button class="tab-btn" onclick="switchTab('lunch', this)">Lunch</button>
+            <button class="tab-btn" onclick="switchTab('grill', this)">Grill</button>
+            <button class="tab-btn" onclick="switchTab('drinks', this)">Drinks</button>
+        </div>
+
+        <div id="menu-container" class="menu-grid">
+            <!-- Menu items injected by JS -->
+        </div>
+
+        <div class="text-center mt-40">
+            <a href="#" class="btn btn-outline">Download Full Menu (PDF)</a>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reserve" class="reservation-section section-padding">
+        <div class="reservation-container">
+            <div class="res-form">
+                <h2>Reserve in 30 Seconds</h2>
+                <form id="reservationForm" onsubmit="handleReservation(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="07xx xxx xxx" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="resDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time</label>
+                            <select required>
+                                <option value="">Select time</option>
+                                <option>7:00 AM</option>
+                                <option>8:00 AM</option>
+                                <option>9:00 AM</option>
+                                <option>10:00 AM</option>
+                                <option>11:00 AM</option>
+                                <option>12:00 PM</option>
+                                <option>1:00 PM</option>
+                                <option>2:00 PM</option>
+                                <option>3:00 PM</option>
+                                <option>4:00 PM</option>
+                                <option>5:00 PM</option>
+                                <option>6:00 PM</option>
+                                <option>7:00 PM</option>
+                                <option>8:00 PM</option>
+                                <option>9:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Party Size</label>
+                            <select required>
+                                <option value="">How many guests?</option>
+                                <option>1 Guest</option>
+                                <option>2 Guests</option>
+                                <option>3 Guests</option>
+                                <option>4 Guests</option>
+                                <option>5 Guests</option>
+                                <option>6 Guests</option>
+                                <option>7 Guests</option>
+                                <option>8 Guests</option>
+                                <option>9 Guests</option>
+                                <option>10+ Guests</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" id="submitBtn" class="btn btn-ember mt-40" style="width: 100%;">Confirm Reservation</button>
+                    <p class="reassurance">No card needed · Free cancellation · We'll confirm by phone</p>
+                </form>
+            </div>
+            <div class="res-info">
+                <p class="res-quote">"There is no love sincerer than the love of food, especially when shared around a warm table."</p>
+                
+                <div class="res-detail-row">
+                    <span>🕐</span>
+                    <div>
+                        <h4>Opening Hours</h4>
+                        <p>Daily: 7:00 AM – 10:00 PM</p>
+                    </div>
+                </div>
+                <div class="res-detail-row">
+                    <span>📍</span>
+                    <div>
+                        <h4>Our Location</h4>
+                        <p>Yusuf Lule Rd, Kampala, Uganda</p>
+                    </div>
+                </div>
+                <div class="res-detail-row">
+                    <span>📞</span>
+                    <div>
+                        <h4>Direct Line</h4>
+                        <p>+256 414 564 000</p>
+                    </div>
+                </div>
+                <div class="res-detail-row">
+                    <span>✨</span>
+                    <div>
+                        <h4>Private Events</h4>
+                        <p>Available for corporate lunches & celebrations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="story" class="section-padding">
+        <div class="story-container">
+            <div class="story-frame">
+                <div class="text-center">
+                    <p style="font-size: 0.8rem; color: var(--text-muted);">Add your restaurant photo here</p>
+                    <p class="serif" style="font-size: 1.2rem; color: var(--gold);">Owner & Founder</p>
+                </div>
+            </div>
+            <div class="story-text">
+                <span class="section-tag">Our Roots</span>
+                <h2>Born from Passion & Warmth</h2>
+                <p>Tehila Cafe & Grill began with a simple vision: to create a sanctuary in the heart of Kampala where the aroma of fresh coffee and the sizzle of the grill meet genuine Ugandan hospitality.</p>
+                <p>Located on the vibrant Yusuf Lule Road, we've become a gathering spot for families, professionals, and food lovers who appreciate the art of slow-cooked flavours and fast, friendly service.</p>
+                <p>Every dish we serve is a tribute to our community and the rich culinary heritage of East Africa, reimagined with a modern, luxury touch.</p>
+                
+                <div class="value-pillars">
+                    <div class="pillar">🔥 Fresh Daily</div>
+                    <div class="pillar">🤝 Community</div>
+                    <div class="pillar">✅ Halal</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding" style="background-color: var(--deep);">
+        <div class="section-header">
+            <span class="section-tag">Visuals</span>
+            <h2>A Taste Before You Arrive</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item span-2-col">
+                <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=800&q=80" alt="Breakfast Specials" referrerPolicy="no-referrer">
+                <div class="gallery-label">Breakfast Specials</div>
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item span-2-row">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="Grill Station" referrerPolicy="no-referrer">
+                <div class="gallery-label">Grill Station</div>
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Café Corner" referrerPolicy="no-referrer">
+                <div class="gallery-label">Café Corner</div>
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="Fresh Salads" referrerPolicy="no-referrer">
+                <div class="gallery-label">Fresh Salads</div>
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item span-2-col">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Dining Atmosphere" referrerPolicy="no-referrer">
+                <div class="gallery-label">Dining Atmosphere</div>
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1546241072-48010ad28c2c?auto=format&fit=crop&w=800&q=80" alt="Signature Grill" referrerPolicy="no-referrer">
+                <div class="gallery-label">Signature Grill</div>
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80" alt="Desserts" referrerPolicy="no-referrer">
+                <div class="gallery-label">Desserts</div>
+                <div class="gallery-overlay"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section section-padding">
+        <div class="rating-summary">
+            <span class="rating-val">4.8</span>
+            <div class="stars">★★★★★</div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">Based on Google Reviews</p>
+        </div>
+
+        <div class="review-grid">
+            <div class="review-card">
+                <div class="quote-icon">“</div>
+                <p class="review-text">The grill here is absolutely incredible. The Nyama Choma platter is a must-try for any meat lover in Kampala. Service is top-notch!</p>
+                <div class="reviewer">
+                    <div class="avatar">AK</div>
+                    <div class="reviewer-info">
+                        <h4>Amina K.</h4>
+                        <div style="color: var(--gold); font-size: 0.7rem;">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="quote-icon">“</div>
+                <p class="review-text">Came in for breakfast and stayed for lunch! The Mandazi is the best I've had in years, and the atmosphere is so relaxing.</p>
+                <div class="reviewer">
+                    <div class="avatar">JM</div>
+                    <div class="reviewer-info">
+                        <h4>Joshua M.</h4>
+                        <div style="color: var(--gold); font-size: 0.7rem;">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+            <div class="review-card">
+                <div class="quote-icon">“</div>
+                <p class="review-text">We booked Tehila for our team lunch and everything was perfect. The staff handled our large group with such grace and the food was delicious.</p>
+                <div class="reviewer">
+                    <div class="avatar">RN</div>
+                    <div class="reviewer-info">
+                        <h4>Rebecca N.</h4>
+                        <div style="color: var(--gold); font-size: 0.7rem;">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="#" class="btn btn-outline">Read All Reviews on Google ↗</a>
+        </div>
+    </section>
+
+    <!-- Find Us Section -->
+    <section id="find-us" class="section-padding">
+        <div class="find-us-container">
+            <a href="https://maps.google.com/?q=Yusuf+Lule+Rd+Kampala" target="_blank" class="map-placeholder">
+                <span>📍</span>
+                <p class="serif" style="font-size: 1.5rem; color: var(--gold);">Open in Google Maps</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Yusuf Lule Rd, Kampala</p>
+            </a>
+            <div class="contact-details">
+                <h2>Find Us</h2>
+                <div class="contact-item">
+                    <h4>Address</h4>
+                    <p>Yusuf Lule Rd, Kampala, Uganda</p>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">Secure parking available for all guests.</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Phone</h4>
+                    <a href="tel:0414564000">0414 564 000</a>
+                </div>
+                <div class="contact-item">
+                    <h4>Opening Hours</h4>
+                    <table class="hours-table">
+                        <tr><td>Monday – Friday</td><td>7:00 AM – 10:00 PM</td></tr>
+                        <tr><td>Saturday</td><td>7:00 AM – 10:00 PM</td></tr>
+                        <tr><td>Sunday</td><td>8:00 AM – 9:00 PM</td></tr>
+                    </table>
+                </div>
+                <a href="tel:0414564000" class="btn btn-ember" style="width: 100%;">📞 Call Us Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo mb-20">
+                    <span class="logo-main">Tehila</span>
+                    <span class="logo-sub">CAFE & GRILL</span>
+                </a>
+                <p style="font-size: 0.9rem; color: var(--text-muted); max-width: 250px;">Kampala's premier destination for soul-warming food and exceptional hospitality.</p>
+                <div class="social-links">
+                    <a href="#" class="social-icon">f</a>
+                    <a href="#" class="social-icon">ig</a>
+                    <a href="#" class="social-icon">tw</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Menu</h4>
+                <ul>
+                    <li><a href="#menu">Breakfast</a></li>
+                    <li><a href="#menu">Lunch</a></li>
+                    <li><a href="#menu">Grill</a></li>
+                    <li><a href="#menu">Drinks</a></li>
+                    <li><a href="#">Full Menu PDF</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Visit</h4>
+                <ul>
+                    <li><a href="#reserve">Reservations</a></li>
+                    <li><a href="#story">Our Story</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#find-us">Location</a></li>
+                    <li><a href="#">Private Events</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:0414564000">0414 564 000</a></li>
+                    <li><a href="mailto:info@tehilacafe.com">info@tehilacafe.com</a></li>
+                    <li><a href="#find-us">Yusuf Lule Rd, Kampala</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright-bar">
+            <span>© 2025 Tehila Cafe & Grill · All rights reserved</span>
+            <span>Privacy Policy · Cookie Notice</span>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/256414564000" target="_blank" class="whatsapp-float">
+        💬
+    </a>
+
+    <script>
+        // Menu Data
+        const menuData = {
+            breakfast: [
+                { name: "Tehila Full Breakfast", price: "UGX 18,000", desc: "Eggs your way, grilled sausages, toast, tomatoes, fresh juice", badges: ["popular"] },
+                { name: "Avocado Toast", price: "UGX 12,000", desc: "Sourdough with smashed avocado, chilli flakes, poached egg, olive oil", badges: ["vegetarian"] },
+                { name: "Mandazi & Chai", price: "UGX 6,000", desc: "Freshly fried Mandazi with spiced East African chai", badges: ["vegetarian", "popular"] },
+                { name: "Pancake Stack", price: "UGX 14,000", desc: "Buttermilk pancakes, honey, banana, whipped cream", badges: ["vegetarian"] },
+                { name: "Omelette du Jour", price: "UGX 13,000", desc: "Three-egg omelette, choice of fillings", badges: ["gluten-free"] },
+                { name: "Granola Bowl", price: "UGX 10,000", desc: "House granola, yoghurt, mango, passion fruit", badges: ["vegetarian", "gluten-free"] }
+            ],
+            lunch: [
+                { name: "Rolex Special", price: "UGX 8,000", desc: "Uganda's iconic egg chapati roll with veggies and sauces", badges: ["vegetarian", "popular"] },
+                { name: "Tehila Club Sandwich", price: "UGX 16,000", desc: "Triple-layer toasted with grilled chicken, bacon, lettuce, tomato, mayo", badges: ["popular"] },
+                { name: "Matooke & Groundnut Stew", price: "UGX 14,000", desc: "Slow-cooked groundnut stew over steamed matooke", badges: ["vegetarian", "gluten-free"] },
+                { name: "Beef Pilau", price: "UGX 18,000", desc: "Aromatic spiced rice, tender beef, fried onions, side salad", badges: ["popular"] },
+                { name: "Grilled Fish Plate", price: "UGX 22,000", desc: "Lake Victoria tilapia, herbs, ugali, kachumbari", badges: ["gluten-free", "spicy"] },
+                { name: "Chef's Pasta", price: "UGX 15,000", desc: "Daily rotating pasta — ask your server", badges: [] }
+            ],
+            grill: [
+                { name: "Nyama Choma Platter", price: "UGX 35,000", desc: "Slow-roasted goat, chicken, beef, kachumbari, ugali, plantain", badges: ["popular", "gluten-free"] },
+                { name: "Half Grilled Chicken", price: "UGX 24,000", desc: "Marinated overnight, flame-grilled, chips, coleslaw", badges: ["gluten-free", "popular"] },
+                { name: "Mixed Skewers", price: "UGX 28,000", desc: "Chicken, beef, prawn skewers, peri-peri glaze, dipping sauce", badges: ["spicy"] },
+                { name: "Suya Beef Strips", price: "UGX 20,000", desc: "West African spiced beef, open flame grilled", badges: ["gluten-free", "spicy", "popular"] },
+                { name: "Lamb Chops", price: "UGX 42,000", desc: "Herb-marinated, grilled medium, rosemary jus, roasted veg", badges: ["gluten-free"] },
+                { name: "Prawn Grill", price: "UGX 38,000", desc: "Jumbo prawns, garlic butter, lemon, crusty bread", badges: ["gluten-free", "spicy"] }
+            ],
+            drinks: [
+                { name: "Fresh Passion Juice", price: "UGX 5,000", desc: "Freshly squeezed passion fruit, lightly sweetened", badges: ["vegetarian", "gluten-free", "popular"] },
+                { name: "Spiced Chai Latte", price: "UGX 7,000", desc: "Steamed milk, house spice blend", badges: ["vegetarian"] },
+                { name: "Espresso / Americano", price: "UGX 6,000", desc: "Single origin Ugandan arabica", badges: ["vegetarian", "gluten-free"] },
+                { name: "Mango Smoothie", price: "UGX 9,000", desc: "Fresh mango, banana, yoghurt, ginger", badges: ["vegetarian", "gluten-free"] },
+                { name: "Tehila Mocktail", price: "UGX 10,000", desc: "Hibiscus, ginger, lime, sparkling water", badges: ["vegetarian", "gluten-free", "popular"] },
+                { name: "Avocado Shake", price: "UGX 11,000", desc: "Avocado, milk, honey, vanilla", badges: ["vegetarian"] }
+            ]
+        };
+
+        // Tab Switching Logic
+        function switchTab(category, btn) {
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Update content
+            const container = document.getElementById('menu-container');
+            container.style.opacity = '0';
+            
+            setTimeout(() => {
+                container.innerHTML = '';
+                menuData[category].forEach(item => {
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'menu-item';
+                    
+                    let badgesHtml = '';
+                    item.badges.forEach(b => {
+                        badgesHtml += `<span class="badge badge-${b}">${b.replace('-', ' ')}</span>`;
+                    });
+
+                    itemEl.innerHTML = `
+                        <div class="menu-item-header">
+                            <h3>${item.name}</h3>
+                            <span class="price">${item.price}</span>
+                        </div>
+                        <p>${item.desc}</p>
+                        <div class="badges">${badgesHtml}</div>
+                    `;
+                    container.appendChild(itemEl);
+                });
+                container.style.opacity = '1';
+            }, 200);
+        }
+
+        // Initialize Menu
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('breakfast', document.querySelector('.tab-btn.active'));
+            
+            // Set min date for reservation
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('resDate').setAttribute('min', today);
+        });
+
+        // Reservation Handling
+        function handleReservation(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "✓ Reservation Received!";
+            btn.style.backgroundColor = "var(--sage)";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.backgroundColor = "var(--ember)";
+                btn.disabled = false;
+                e.target.reset();
+            }, 4000);
+        }
+
+        // Sticky Nav Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.padding = '10px 5%';
+                nav.style.background = 'rgba(14, 11, 9, 0.95)';
+            } else {
+                nav.style.padding = '15px 5%';
+                nav.style.background = 'rgba(14, 11, 9, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
